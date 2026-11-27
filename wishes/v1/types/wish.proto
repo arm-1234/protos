@@ -37,6 +37,7 @@ message WishInfo {
   wishes.v1.types.WishState state = 16;
   string step = 17;
   repeated wishes.v1.types.WishPhoto photos = 18;
+  google.protobuf.Timestamp opens_at = 19;
 }
 
 message WishPhoto {

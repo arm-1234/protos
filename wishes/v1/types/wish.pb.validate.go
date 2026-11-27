@@ -458,6 +458,35 @@ func (m *WishInfo) validate(all bool) error {
 
 	}
 
+	if all {
+		switch v := interface{}(m.GetOpensAt()).(type) {
+		case interface{ ValidateAll() error }:
+			if err := v.ValidateAll(); err != nil {
+				errors = append(errors, WishInfoValidationError{
+					field:  "OpensAt",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		case interface{ Validate() error }:
+			if err := v.Validate(); err != nil {
+				errors = append(errors, WishInfoValidationError{
+					field:  "OpensAt",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		}
+	} else if v, ok := interface{}(m.GetOpensAt()).(interface{ Validate() error }); ok {
+		if err := v.Validate(); err != nil {
+			return WishInfoValidationError{
+				field:  "OpensAt",
+				reason: "embedded message failed validation",
+				cause:  err,
+			}
+		}
+	}
+
 	if len(errors) > 0 {
 		return WishInfoMultiError(errors)
 	}
