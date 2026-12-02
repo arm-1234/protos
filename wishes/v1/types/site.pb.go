@@ -22,6 +22,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type SiteSettings struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FullForm      bool                   `protobuf:"varint,1,opt,name=full_form,json=fullForm,proto3" json:"full_form,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteSettings) Reset() {
+	*x = SiteSettings{}
+	mi := &file_wishes_v1_types_site_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteSettings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteSettings) ProtoMessage() {}
+
+func (x *SiteSettings) ProtoReflect() protoreflect.Message {
+	mi := &file_wishes_v1_types_site_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteSettings.ProtoReflect.Descriptor instead.
+func (*SiteSettings) Descriptor() ([]byte, []int) {
+	return file_wishes_v1_types_site_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *SiteSettings) GetFullForm() bool {
+	if x != nil {
+		return x.FullForm
+	}
+	return false
+}
+
+func (x *SiteSettings) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
 type SiteBanner struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Enabled       bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
@@ -36,7 +88,7 @@ type SiteBanner struct {
 
 func (x *SiteBanner) Reset() {
 	*x = SiteBanner{}
-	mi := &file_wishes_v1_types_site_proto_msgTypes[0]
+	mi := &file_wishes_v1_types_site_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -48,7 +100,7 @@ func (x *SiteBanner) String() string {
 func (*SiteBanner) ProtoMessage() {}
 
 func (x *SiteBanner) ProtoReflect() protoreflect.Message {
-	mi := &file_wishes_v1_types_site_proto_msgTypes[0]
+	mi := &file_wishes_v1_types_site_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -61,7 +113,7 @@ func (x *SiteBanner) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SiteBanner.ProtoReflect.Descriptor instead.
 func (*SiteBanner) Descriptor() ([]byte, []int) {
-	return file_wishes_v1_types_site_proto_rawDescGZIP(), []int{0}
+	return file_wishes_v1_types_site_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *SiteBanner) GetEnabled() bool {
@@ -110,7 +162,11 @@ var File_wishes_v1_types_site_proto protoreflect.FileDescriptor
 
 const file_wishes_v1_types_site_proto_rawDesc = "" +
 	"\n" +
-	"\x1awishes/v1/types/site.proto\x12\x0fwishes.v1.types\x1a\x1fgoogle/protobuf/timestamp.proto\"\xff\x01\n" +
+	"\x1awishes/v1/types/site.proto\x12\x0fwishes.v1.types\x1a\x1fgoogle/protobuf/timestamp.proto\"f\n" +
+	"\fSiteSettings\x12\x1b\n" +
+	"\tfull_form\x18\x01 \x01(\bR\bfullForm\x129\n" +
+	"\n" +
+	"updated_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xff\x01\n" +
 	"\n" +
 	"SiteBanner\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12\x1a\n" +
@@ -133,20 +189,22 @@ func file_wishes_v1_types_site_proto_rawDescGZIP() []byte {
 	return file_wishes_v1_types_site_proto_rawDescData
 }
 
-var file_wishes_v1_types_site_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_wishes_v1_types_site_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_wishes_v1_types_site_proto_goTypes = []any{
-	(*SiteBanner)(nil),            // 0: wishes.v1.types.SiteBanner
-	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
+	(*SiteSettings)(nil),          // 0: wishes.v1.types.SiteSettings
+	(*SiteBanner)(nil),            // 1: wishes.v1.types.SiteBanner
+	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
 }
 var file_wishes_v1_types_site_proto_depIdxs = []int32{
-	1, // 0: wishes.v1.types.SiteBanner.starts_at:type_name -> google.protobuf.Timestamp
-	1, // 1: wishes.v1.types.SiteBanner.ends_at:type_name -> google.protobuf.Timestamp
-	1, // 2: wishes.v1.types.SiteBanner.updated_at:type_name -> google.protobuf.Timestamp
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	2, // 0: wishes.v1.types.SiteSettings.updated_at:type_name -> google.protobuf.Timestamp
+	2, // 1: wishes.v1.types.SiteBanner.starts_at:type_name -> google.protobuf.Timestamp
+	2, // 2: wishes.v1.types.SiteBanner.ends_at:type_name -> google.protobuf.Timestamp
+	2, // 3: wishes.v1.types.SiteBanner.updated_at:type_name -> google.protobuf.Timestamp
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_wishes_v1_types_site_proto_init() }
@@ -160,7 +218,7 @@ func file_wishes_v1_types_site_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_wishes_v1_types_site_proto_rawDesc), len(file_wishes_v1_types_site_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

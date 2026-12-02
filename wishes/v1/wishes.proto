@@ -197,6 +197,19 @@ service Wishes {
     };
   }
 
+  rpc GetSiteSettings (wishes.v1.request.GetSiteSettingsRequest) returns (wishes.v1.response.GetSiteSettingsResponse) {
+    option (google.api.http) = {
+      get: "/v1/admin/settings"
+    };
+  }
+
+  rpc UpdateSiteSettings (wishes.v1.request.UpdateSiteSettingsRequest) returns (wishes.v1.response.UpdateSiteSettingsResponse) {
+    option (google.api.http) = {
+      put: "/v1/admin/settings"
+      body: "*"
+    };
+  }
+
   rpc CreateCoupon (wishes.v1.request.CreateCouponRequest) returns (wishes.v1.response.CreateCouponResponse) {
     option (google.api.http) = {
       post: "/v1/coupons"

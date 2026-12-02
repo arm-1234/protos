@@ -203,3 +203,9 @@ message UpdateSiteBannerRequest {
   google.protobuf.Timestamp starts_at = 4;
   google.protobuf.Timestamp ends_at = 5;
 }
+
+message GetSiteSettingsRequest {}
+
+message UpdateSiteSettingsRequest {
+  bool full_form = 1;
+}

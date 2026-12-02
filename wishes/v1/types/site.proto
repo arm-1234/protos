@@ -6,6 +6,11 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/arm-1234/protos/wishes/v1/types;types";
 
+message SiteSettings {
+  bool full_form = 1;
+  google.protobuf.Timestamp updated_at = 2;
+}
+
 message SiteBanner {
   bool enabled = 1;
   repeated string messages = 2;

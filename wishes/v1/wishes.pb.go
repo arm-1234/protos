@@ -211,7 +211,7 @@ const file_wishes_v1_wishes_proto_rawDesc = "" +
 	"\x13COUPON_ALREADY_USED\x10?\x1a\x04\xa8E\x99\x03\x12\x1b\n" +
 	"\x11COUPON_CODE_TAKEN\x10@\x1a\x04\xa8E\x99\x03\x12\x1f\n" +
 	"\x15COUPON_NOT_APPLICABLE\x10A\x1a\x04\xa8E\xa6\x03\x12\x18\n" +
-	"\x0eBANNER_INVALID\x10F\x1a\x04\xa8E\x90\x03\x1a\x04\xa0E\xf4\x032\x84)\n" +
+	"\x0eBANNER_INVALID\x10F\x1a\x04\xa8E\x90\x03\x1a\x04\xa0E\xf4\x032\xa0+\n" +
 	"\x06Wishes\x12\xa0\x01\n" +
 	"\x17ListTemplateSoundtracks\x121.wishes.v1.request.ListTemplateSoundtracksRequest\x1a3.wishes.v1.response.ListTemplateSoundtracksResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/admin/soundtracks\x12\xb4\x01\n" +
 	"\x19UpdateTemplateSoundtracks\x123.wishes.v1.request.UpdateTemplateSoundtracksRequest\x1a5.wishes.v1.response.UpdateTemplateSoundtracksResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\x1a /v1/admin/soundtracks/{template}\x12\x94\x01\n" +
@@ -253,7 +253,9 @@ const file_wishes_v1_wishes_proto_rawDesc = "" +
 	"\rGetSiteBanner\x12'.wishes.v1.request.GetSiteBannerRequest\x1a).wishes.v1.response.GetSiteBannerResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
 	"/v1/banner\x12\x95\x01\n" +
 	"\x15GetSiteBannerSettings\x12/.wishes.v1.request.GetSiteBannerSettingsRequest\x1a1.wishes.v1.response.GetSiteBannerSettingsResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/admin/banner\x12\x89\x01\n" +
-	"\x10UpdateSiteBanner\x12*.wishes.v1.request.UpdateSiteBannerRequest\x1a,.wishes.v1.response.UpdateSiteBannerResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/v1/admin/banner\x12x\n" +
+	"\x10UpdateSiteBanner\x12*.wishes.v1.request.UpdateSiteBannerRequest\x1a,.wishes.v1.response.UpdateSiteBannerResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/v1/admin/banner\x12\x85\x01\n" +
+	"\x0fGetSiteSettings\x12).wishes.v1.request.GetSiteSettingsRequest\x1a+.wishes.v1.response.GetSiteSettingsResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/v1/admin/settings\x12\x91\x01\n" +
+	"\x12UpdateSiteSettings\x12,.wishes.v1.request.UpdateSiteSettingsRequest\x1a..wishes.v1.response.UpdateSiteSettingsResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\x1a\x12/v1/admin/settings\x12x\n" +
 	"\fCreateCoupon\x12&.wishes.v1.request.CreateCouponRequest\x1a(.wishes.v1.response.CreateCouponResponse\"\x16\x82\xd3\xe4\x93\x02\x10:\x01*\"\v/v1/coupons\x12r\n" +
 	"\vListCoupons\x12%.wishes.v1.request.ListCouponsRequest\x1a'.wishes.v1.response.ListCouponsResponse\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/v1/coupons\x12\x8f\x01\n" +
 	"\x0fSetCouponStatus\x12).wishes.v1.request.SetCouponStatusRequest\x1a+.wishes.v1.response.SetCouponStatusResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/v1/coupons/{code}:status\x12\x82\x01\n" +
@@ -308,51 +310,55 @@ var file_wishes_v1_wishes_proto_goTypes = []any{
 	(*request.GetSiteBannerRequest)(nil),               // 29: wishes.v1.request.GetSiteBannerRequest
 	(*request.GetSiteBannerSettingsRequest)(nil),       // 30: wishes.v1.request.GetSiteBannerSettingsRequest
 	(*request.UpdateSiteBannerRequest)(nil),            // 31: wishes.v1.request.UpdateSiteBannerRequest
-	(*request.CreateCouponRequest)(nil),                // 32: wishes.v1.request.CreateCouponRequest
-	(*request.ListCouponsRequest)(nil),                 // 33: wishes.v1.request.ListCouponsRequest
-	(*request.SetCouponStatusRequest)(nil),             // 34: wishes.v1.request.SetCouponStatusRequest
-	(*request.CheckCouponRequest)(nil),                 // 35: wishes.v1.request.CheckCouponRequest
-	(*request.CreateOrderRequest)(nil),                 // 36: wishes.v1.request.CreateOrderRequest
-	(*request.GetOrderRequest)(nil),                    // 37: wishes.v1.request.GetOrderRequest
-	(*request.VerifyOrderPaymentRequest)(nil),          // 38: wishes.v1.request.VerifyOrderPaymentRequest
-	(*response.ListTemplateSoundtracksResponse)(nil),   // 39: wishes.v1.response.ListTemplateSoundtracksResponse
-	(*response.UpdateTemplateSoundtracksResponse)(nil), // 40: wishes.v1.response.UpdateTemplateSoundtracksResponse
-	(*response.ListTemplateShowcaseResponse)(nil),      // 41: wishes.v1.response.ListTemplateShowcaseResponse
-	(*response.UpdateTemplateShowcaseResponse)(nil),    // 42: wishes.v1.response.UpdateTemplateShowcaseResponse
-	(*response.ReorderTemplateShowcaseResponse)(nil),   // 43: wishes.v1.response.ReorderTemplateShowcaseResponse
-	(*response.UpdateWishLifetimeResponse)(nil),        // 44: wishes.v1.response.UpdateWishLifetimeResponse
-	(*response.CreateWishResponse)(nil),                // 45: wishes.v1.response.CreateWishResponse
-	(*response.ListMyWishesResponse)(nil),              // 46: wishes.v1.response.ListMyWishesResponse
-	(*response.GetWishStatsResponse)(nil),              // 47: wishes.v1.response.GetWishStatsResponse
-	(*response.GetTemplateSchemaResponse)(nil),         // 48: wishes.v1.response.GetTemplateSchemaResponse
-	(*response.SubmitResponseResponse)(nil),            // 49: wishes.v1.response.SubmitResponseResponse
-	(*response.ReportCardResponse)(nil),                // 50: wishes.v1.response.ReportCardResponse
-	(*response.ListTemplatesResponse)(nil),             // 51: wishes.v1.response.ListTemplatesResponse
-	(*response.SaveDraftResponse)(nil),                 // 52: wishes.v1.response.SaveDraftResponse
-	(*response.GetWishResponse)(nil),                   // 53: wishes.v1.response.GetWishResponse
-	(*response.UpdateWishResponse)(nil),                // 54: wishes.v1.response.UpdateWishResponse
-	(*response.PublishWishResponse)(nil),               // 55: wishes.v1.response.PublishWishResponse
-	(*response.DeleteWishResponse)(nil),                // 56: wishes.v1.response.DeleteWishResponse
-	(*response.UploadWishPhotoResponse)(nil),           // 57: wishes.v1.response.UploadWishPhotoResponse
-	(*response.DeleteWishPhotoResponse)(nil),           // 58: wishes.v1.response.DeleteWishPhotoResponse
-	(*response.ExtendWishResponse)(nil),                // 59: wishes.v1.response.ExtendWishResponse
-	(*response.RevokeWishResponse)(nil),                // 60: wishes.v1.response.RevokeWishResponse
-	(*response.SendWishResponse)(nil),                  // 61: wishes.v1.response.SendWishResponse
-	(*response.ListWishResponsesResponse)(nil),         // 62: wishes.v1.response.ListWishResponsesResponse
-	(*response.MarkResponsesSeenResponse)(nil),         // 63: wishes.v1.response.MarkResponsesSeenResponse
-	(*response.GetPricingResponse)(nil),                // 64: wishes.v1.response.GetPricingResponse
-	(*response.UpdatePricingResponse)(nil),             // 65: wishes.v1.response.UpdatePricingResponse
-	(*response.ListPriceHistoryResponse)(nil),          // 66: wishes.v1.response.ListPriceHistoryResponse
-	(*response.GetSiteBannerResponse)(nil),             // 67: wishes.v1.response.GetSiteBannerResponse
-	(*response.GetSiteBannerSettingsResponse)(nil),     // 68: wishes.v1.response.GetSiteBannerSettingsResponse
-	(*response.UpdateSiteBannerResponse)(nil),          // 69: wishes.v1.response.UpdateSiteBannerResponse
-	(*response.CreateCouponResponse)(nil),              // 70: wishes.v1.response.CreateCouponResponse
-	(*response.ListCouponsResponse)(nil),               // 71: wishes.v1.response.ListCouponsResponse
-	(*response.SetCouponStatusResponse)(nil),           // 72: wishes.v1.response.SetCouponStatusResponse
-	(*response.CheckCouponResponse)(nil),               // 73: wishes.v1.response.CheckCouponResponse
-	(*response.CreateOrderResponse)(nil),               // 74: wishes.v1.response.CreateOrderResponse
-	(*response.GetOrderResponse)(nil),                  // 75: wishes.v1.response.GetOrderResponse
-	(*response.VerifyOrderPaymentResponse)(nil),        // 76: wishes.v1.response.VerifyOrderPaymentResponse
+	(*request.GetSiteSettingsRequest)(nil),             // 32: wishes.v1.request.GetSiteSettingsRequest
+	(*request.UpdateSiteSettingsRequest)(nil),          // 33: wishes.v1.request.UpdateSiteSettingsRequest
+	(*request.CreateCouponRequest)(nil),                // 34: wishes.v1.request.CreateCouponRequest
+	(*request.ListCouponsRequest)(nil),                 // 35: wishes.v1.request.ListCouponsRequest
+	(*request.SetCouponStatusRequest)(nil),             // 36: wishes.v1.request.SetCouponStatusRequest
+	(*request.CheckCouponRequest)(nil),                 // 37: wishes.v1.request.CheckCouponRequest
+	(*request.CreateOrderRequest)(nil),                 // 38: wishes.v1.request.CreateOrderRequest
+	(*request.GetOrderRequest)(nil),                    // 39: wishes.v1.request.GetOrderRequest
+	(*request.VerifyOrderPaymentRequest)(nil),          // 40: wishes.v1.request.VerifyOrderPaymentRequest
+	(*response.ListTemplateSoundtracksResponse)(nil),   // 41: wishes.v1.response.ListTemplateSoundtracksResponse
+	(*response.UpdateTemplateSoundtracksResponse)(nil), // 42: wishes.v1.response.UpdateTemplateSoundtracksResponse
+	(*response.ListTemplateShowcaseResponse)(nil),      // 43: wishes.v1.response.ListTemplateShowcaseResponse
+	(*response.UpdateTemplateShowcaseResponse)(nil),    // 44: wishes.v1.response.UpdateTemplateShowcaseResponse
+	(*response.ReorderTemplateShowcaseResponse)(nil),   // 45: wishes.v1.response.ReorderTemplateShowcaseResponse
+	(*response.UpdateWishLifetimeResponse)(nil),        // 46: wishes.v1.response.UpdateWishLifetimeResponse
+	(*response.CreateWishResponse)(nil),                // 47: wishes.v1.response.CreateWishResponse
+	(*response.ListMyWishesResponse)(nil),              // 48: wishes.v1.response.ListMyWishesResponse
+	(*response.GetWishStatsResponse)(nil),              // 49: wishes.v1.response.GetWishStatsResponse
+	(*response.GetTemplateSchemaResponse)(nil),         // 50: wishes.v1.response.GetTemplateSchemaResponse
+	(*response.SubmitResponseResponse)(nil),            // 51: wishes.v1.response.SubmitResponseResponse
+	(*response.ReportCardResponse)(nil),                // 52: wishes.v1.response.ReportCardResponse
+	(*response.ListTemplatesResponse)(nil),             // 53: wishes.v1.response.ListTemplatesResponse
+	(*response.SaveDraftResponse)(nil),                 // 54: wishes.v1.response.SaveDraftResponse
+	(*response.GetWishResponse)(nil),                   // 55: wishes.v1.response.GetWishResponse
+	(*response.UpdateWishResponse)(nil),                // 56: wishes.v1.response.UpdateWishResponse
+	(*response.PublishWishResponse)(nil),               // 57: wishes.v1.response.PublishWishResponse
+	(*response.DeleteWishResponse)(nil),                // 58: wishes.v1.response.DeleteWishResponse
+	(*response.UploadWishPhotoResponse)(nil),           // 59: wishes.v1.response.UploadWishPhotoResponse
+	(*response.DeleteWishPhotoResponse)(nil),           // 60: wishes.v1.response.DeleteWishPhotoResponse
+	(*response.ExtendWishResponse)(nil),                // 61: wishes.v1.response.ExtendWishResponse
+	(*response.RevokeWishResponse)(nil),                // 62: wishes.v1.response.RevokeWishResponse
+	(*response.SendWishResponse)(nil),                  // 63: wishes.v1.response.SendWishResponse
+	(*response.ListWishResponsesResponse)(nil),         // 64: wishes.v1.response.ListWishResponsesResponse
+	(*response.MarkResponsesSeenResponse)(nil),         // 65: wishes.v1.response.MarkResponsesSeenResponse
+	(*response.GetPricingResponse)(nil),                // 66: wishes.v1.response.GetPricingResponse
+	(*response.UpdatePricingResponse)(nil),             // 67: wishes.v1.response.UpdatePricingResponse
+	(*response.ListPriceHistoryResponse)(nil),          // 68: wishes.v1.response.ListPriceHistoryResponse
+	(*response.GetSiteBannerResponse)(nil),             // 69: wishes.v1.response.GetSiteBannerResponse
+	(*response.GetSiteBannerSettingsResponse)(nil),     // 70: wishes.v1.response.GetSiteBannerSettingsResponse
+	(*response.UpdateSiteBannerResponse)(nil),          // 71: wishes.v1.response.UpdateSiteBannerResponse
+	(*response.GetSiteSettingsResponse)(nil),           // 72: wishes.v1.response.GetSiteSettingsResponse
+	(*response.UpdateSiteSettingsResponse)(nil),        // 73: wishes.v1.response.UpdateSiteSettingsResponse
+	(*response.CreateCouponResponse)(nil),              // 74: wishes.v1.response.CreateCouponResponse
+	(*response.ListCouponsResponse)(nil),               // 75: wishes.v1.response.ListCouponsResponse
+	(*response.SetCouponStatusResponse)(nil),           // 76: wishes.v1.response.SetCouponStatusResponse
+	(*response.CheckCouponResponse)(nil),               // 77: wishes.v1.response.CheckCouponResponse
+	(*response.CreateOrderResponse)(nil),               // 78: wishes.v1.response.CreateOrderResponse
+	(*response.GetOrderResponse)(nil),                  // 79: wishes.v1.response.GetOrderResponse
+	(*response.VerifyOrderPaymentResponse)(nil),        // 80: wishes.v1.response.VerifyOrderPaymentResponse
 }
 var file_wishes_v1_wishes_proto_depIdxs = []int32{
 	1,  // 0: wishes.v1.Wishes.ListTemplateSoundtracks:input_type -> wishes.v1.request.ListTemplateSoundtracksRequest
@@ -386,53 +392,57 @@ var file_wishes_v1_wishes_proto_depIdxs = []int32{
 	29, // 28: wishes.v1.Wishes.GetSiteBanner:input_type -> wishes.v1.request.GetSiteBannerRequest
 	30, // 29: wishes.v1.Wishes.GetSiteBannerSettings:input_type -> wishes.v1.request.GetSiteBannerSettingsRequest
 	31, // 30: wishes.v1.Wishes.UpdateSiteBanner:input_type -> wishes.v1.request.UpdateSiteBannerRequest
-	32, // 31: wishes.v1.Wishes.CreateCoupon:input_type -> wishes.v1.request.CreateCouponRequest
-	33, // 32: wishes.v1.Wishes.ListCoupons:input_type -> wishes.v1.request.ListCouponsRequest
-	34, // 33: wishes.v1.Wishes.SetCouponStatus:input_type -> wishes.v1.request.SetCouponStatusRequest
-	35, // 34: wishes.v1.Wishes.CheckCoupon:input_type -> wishes.v1.request.CheckCouponRequest
-	36, // 35: wishes.v1.Wishes.CreateOrder:input_type -> wishes.v1.request.CreateOrderRequest
-	37, // 36: wishes.v1.Wishes.GetOrder:input_type -> wishes.v1.request.GetOrderRequest
-	38, // 37: wishes.v1.Wishes.VerifyOrderPayment:input_type -> wishes.v1.request.VerifyOrderPaymentRequest
-	39, // 38: wishes.v1.Wishes.ListTemplateSoundtracks:output_type -> wishes.v1.response.ListTemplateSoundtracksResponse
-	40, // 39: wishes.v1.Wishes.UpdateTemplateSoundtracks:output_type -> wishes.v1.response.UpdateTemplateSoundtracksResponse
-	41, // 40: wishes.v1.Wishes.ListTemplateShowcase:output_type -> wishes.v1.response.ListTemplateShowcaseResponse
-	42, // 41: wishes.v1.Wishes.UpdateTemplateShowcase:output_type -> wishes.v1.response.UpdateTemplateShowcaseResponse
-	43, // 42: wishes.v1.Wishes.ReorderTemplateShowcase:output_type -> wishes.v1.response.ReorderTemplateShowcaseResponse
-	44, // 43: wishes.v1.Wishes.UpdateWishLifetime:output_type -> wishes.v1.response.UpdateWishLifetimeResponse
-	45, // 44: wishes.v1.Wishes.CreateWish:output_type -> wishes.v1.response.CreateWishResponse
-	46, // 45: wishes.v1.Wishes.ListMyWishes:output_type -> wishes.v1.response.ListMyWishesResponse
-	47, // 46: wishes.v1.Wishes.GetWishStats:output_type -> wishes.v1.response.GetWishStatsResponse
-	48, // 47: wishes.v1.Wishes.GetTemplateSchema:output_type -> wishes.v1.response.GetTemplateSchemaResponse
-	49, // 48: wishes.v1.Wishes.SubmitResponse:output_type -> wishes.v1.response.SubmitResponseResponse
-	50, // 49: wishes.v1.Wishes.ReportCard:output_type -> wishes.v1.response.ReportCardResponse
-	51, // 50: wishes.v1.Wishes.ListTemplates:output_type -> wishes.v1.response.ListTemplatesResponse
-	52, // 51: wishes.v1.Wishes.SaveDraft:output_type -> wishes.v1.response.SaveDraftResponse
-	53, // 52: wishes.v1.Wishes.GetWish:output_type -> wishes.v1.response.GetWishResponse
-	54, // 53: wishes.v1.Wishes.UpdateWish:output_type -> wishes.v1.response.UpdateWishResponse
-	55, // 54: wishes.v1.Wishes.PublishWish:output_type -> wishes.v1.response.PublishWishResponse
-	56, // 55: wishes.v1.Wishes.DeleteWish:output_type -> wishes.v1.response.DeleteWishResponse
-	57, // 56: wishes.v1.Wishes.UploadWishPhoto:output_type -> wishes.v1.response.UploadWishPhotoResponse
-	58, // 57: wishes.v1.Wishes.DeleteWishPhoto:output_type -> wishes.v1.response.DeleteWishPhotoResponse
-	59, // 58: wishes.v1.Wishes.ExtendWish:output_type -> wishes.v1.response.ExtendWishResponse
-	60, // 59: wishes.v1.Wishes.RevokeWish:output_type -> wishes.v1.response.RevokeWishResponse
-	61, // 60: wishes.v1.Wishes.SendWish:output_type -> wishes.v1.response.SendWishResponse
-	62, // 61: wishes.v1.Wishes.ListWishResponses:output_type -> wishes.v1.response.ListWishResponsesResponse
-	63, // 62: wishes.v1.Wishes.MarkResponsesSeen:output_type -> wishes.v1.response.MarkResponsesSeenResponse
-	64, // 63: wishes.v1.Wishes.GetPricing:output_type -> wishes.v1.response.GetPricingResponse
-	65, // 64: wishes.v1.Wishes.UpdatePricing:output_type -> wishes.v1.response.UpdatePricingResponse
-	66, // 65: wishes.v1.Wishes.ListPriceHistory:output_type -> wishes.v1.response.ListPriceHistoryResponse
-	67, // 66: wishes.v1.Wishes.GetSiteBanner:output_type -> wishes.v1.response.GetSiteBannerResponse
-	68, // 67: wishes.v1.Wishes.GetSiteBannerSettings:output_type -> wishes.v1.response.GetSiteBannerSettingsResponse
-	69, // 68: wishes.v1.Wishes.UpdateSiteBanner:output_type -> wishes.v1.response.UpdateSiteBannerResponse
-	70, // 69: wishes.v1.Wishes.CreateCoupon:output_type -> wishes.v1.response.CreateCouponResponse
-	71, // 70: wishes.v1.Wishes.ListCoupons:output_type -> wishes.v1.response.ListCouponsResponse
-	72, // 71: wishes.v1.Wishes.SetCouponStatus:output_type -> wishes.v1.response.SetCouponStatusResponse
-	73, // 72: wishes.v1.Wishes.CheckCoupon:output_type -> wishes.v1.response.CheckCouponResponse
-	74, // 73: wishes.v1.Wishes.CreateOrder:output_type -> wishes.v1.response.CreateOrderResponse
-	75, // 74: wishes.v1.Wishes.GetOrder:output_type -> wishes.v1.response.GetOrderResponse
-	76, // 75: wishes.v1.Wishes.VerifyOrderPayment:output_type -> wishes.v1.response.VerifyOrderPaymentResponse
-	38, // [38:76] is the sub-list for method output_type
-	0,  // [0:38] is the sub-list for method input_type
+	32, // 31: wishes.v1.Wishes.GetSiteSettings:input_type -> wishes.v1.request.GetSiteSettingsRequest
+	33, // 32: wishes.v1.Wishes.UpdateSiteSettings:input_type -> wishes.v1.request.UpdateSiteSettingsRequest
+	34, // 33: wishes.v1.Wishes.CreateCoupon:input_type -> wishes.v1.request.CreateCouponRequest
+	35, // 34: wishes.v1.Wishes.ListCoupons:input_type -> wishes.v1.request.ListCouponsRequest
+	36, // 35: wishes.v1.Wishes.SetCouponStatus:input_type -> wishes.v1.request.SetCouponStatusRequest
+	37, // 36: wishes.v1.Wishes.CheckCoupon:input_type -> wishes.v1.request.CheckCouponRequest
+	38, // 37: wishes.v1.Wishes.CreateOrder:input_type -> wishes.v1.request.CreateOrderRequest
+	39, // 38: wishes.v1.Wishes.GetOrder:input_type -> wishes.v1.request.GetOrderRequest
+	40, // 39: wishes.v1.Wishes.VerifyOrderPayment:input_type -> wishes.v1.request.VerifyOrderPaymentRequest
+	41, // 40: wishes.v1.Wishes.ListTemplateSoundtracks:output_type -> wishes.v1.response.ListTemplateSoundtracksResponse
+	42, // 41: wishes.v1.Wishes.UpdateTemplateSoundtracks:output_type -> wishes.v1.response.UpdateTemplateSoundtracksResponse
+	43, // 42: wishes.v1.Wishes.ListTemplateShowcase:output_type -> wishes.v1.response.ListTemplateShowcaseResponse
+	44, // 43: wishes.v1.Wishes.UpdateTemplateShowcase:output_type -> wishes.v1.response.UpdateTemplateShowcaseResponse
+	45, // 44: wishes.v1.Wishes.ReorderTemplateShowcase:output_type -> wishes.v1.response.ReorderTemplateShowcaseResponse
+	46, // 45: wishes.v1.Wishes.UpdateWishLifetime:output_type -> wishes.v1.response.UpdateWishLifetimeResponse
+	47, // 46: wishes.v1.Wishes.CreateWish:output_type -> wishes.v1.response.CreateWishResponse
+	48, // 47: wishes.v1.Wishes.ListMyWishes:output_type -> wishes.v1.response.ListMyWishesResponse
+	49, // 48: wishes.v1.Wishes.GetWishStats:output_type -> wishes.v1.response.GetWishStatsResponse
+	50, // 49: wishes.v1.Wishes.GetTemplateSchema:output_type -> wishes.v1.response.GetTemplateSchemaResponse
+	51, // 50: wishes.v1.Wishes.SubmitResponse:output_type -> wishes.v1.response.SubmitResponseResponse
+	52, // 51: wishes.v1.Wishes.ReportCard:output_type -> wishes.v1.response.ReportCardResponse
+	53, // 52: wishes.v1.Wishes.ListTemplates:output_type -> wishes.v1.response.ListTemplatesResponse
+	54, // 53: wishes.v1.Wishes.SaveDraft:output_type -> wishes.v1.response.SaveDraftResponse
+	55, // 54: wishes.v1.Wishes.GetWish:output_type -> wishes.v1.response.GetWishResponse
+	56, // 55: wishes.v1.Wishes.UpdateWish:output_type -> wishes.v1.response.UpdateWishResponse
+	57, // 56: wishes.v1.Wishes.PublishWish:output_type -> wishes.v1.response.PublishWishResponse
+	58, // 57: wishes.v1.Wishes.DeleteWish:output_type -> wishes.v1.response.DeleteWishResponse
+	59, // 58: wishes.v1.Wishes.UploadWishPhoto:output_type -> wishes.v1.response.UploadWishPhotoResponse
+	60, // 59: wishes.v1.Wishes.DeleteWishPhoto:output_type -> wishes.v1.response.DeleteWishPhotoResponse
+	61, // 60: wishes.v1.Wishes.ExtendWish:output_type -> wishes.v1.response.ExtendWishResponse
+	62, // 61: wishes.v1.Wishes.RevokeWish:output_type -> wishes.v1.response.RevokeWishResponse
+	63, // 62: wishes.v1.Wishes.SendWish:output_type -> wishes.v1.response.SendWishResponse
+	64, // 63: wishes.v1.Wishes.ListWishResponses:output_type -> wishes.v1.response.ListWishResponsesResponse
+	65, // 64: wishes.v1.Wishes.MarkResponsesSeen:output_type -> wishes.v1.response.MarkResponsesSeenResponse
+	66, // 65: wishes.v1.Wishes.GetPricing:output_type -> wishes.v1.response.GetPricingResponse
+	67, // 66: wishes.v1.Wishes.UpdatePricing:output_type -> wishes.v1.response.UpdatePricingResponse
+	68, // 67: wishes.v1.Wishes.ListPriceHistory:output_type -> wishes.v1.response.ListPriceHistoryResponse
+	69, // 68: wishes.v1.Wishes.GetSiteBanner:output_type -> wishes.v1.response.GetSiteBannerResponse
+	70, // 69: wishes.v1.Wishes.GetSiteBannerSettings:output_type -> wishes.v1.response.GetSiteBannerSettingsResponse
+	71, // 70: wishes.v1.Wishes.UpdateSiteBanner:output_type -> wishes.v1.response.UpdateSiteBannerResponse
+	72, // 71: wishes.v1.Wishes.GetSiteSettings:output_type -> wishes.v1.response.GetSiteSettingsResponse
+	73, // 72: wishes.v1.Wishes.UpdateSiteSettings:output_type -> wishes.v1.response.UpdateSiteSettingsResponse
+	74, // 73: wishes.v1.Wishes.CreateCoupon:output_type -> wishes.v1.response.CreateCouponResponse
+	75, // 74: wishes.v1.Wishes.ListCoupons:output_type -> wishes.v1.response.ListCouponsResponse
+	76, // 75: wishes.v1.Wishes.SetCouponStatus:output_type -> wishes.v1.response.SetCouponStatusResponse
+	77, // 76: wishes.v1.Wishes.CheckCoupon:output_type -> wishes.v1.response.CheckCouponResponse
+	78, // 77: wishes.v1.Wishes.CreateOrder:output_type -> wishes.v1.response.CreateOrderResponse
+	79, // 78: wishes.v1.Wishes.GetOrder:output_type -> wishes.v1.response.GetOrderResponse
+	80, // 79: wishes.v1.Wishes.VerifyOrderPayment:output_type -> wishes.v1.response.VerifyOrderPaymentResponse
+	40, // [40:80] is the sub-list for method output_type
+	0,  // [0:40] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

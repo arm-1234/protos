@@ -2059,6 +2059,86 @@ func (x *UpdateSiteBannerRequest) GetEndsAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type GetSiteSettingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSiteSettingsRequest) Reset() {
+	*x = GetSiteSettingsRequest{}
+	mi := &file_wishes_v1_request_wishes_request_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSiteSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSiteSettingsRequest) ProtoMessage() {}
+
+func (x *GetSiteSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_wishes_v1_request_wishes_request_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSiteSettingsRequest.ProtoReflect.Descriptor instead.
+func (*GetSiteSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_wishes_v1_request_wishes_request_proto_rawDescGZIP(), []int{38}
+}
+
+type UpdateSiteSettingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FullForm      bool                   `protobuf:"varint,1,opt,name=full_form,json=fullForm,proto3" json:"full_form,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateSiteSettingsRequest) Reset() {
+	*x = UpdateSiteSettingsRequest{}
+	mi := &file_wishes_v1_request_wishes_request_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateSiteSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateSiteSettingsRequest) ProtoMessage() {}
+
+func (x *UpdateSiteSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_wishes_v1_request_wishes_request_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateSiteSettingsRequest.ProtoReflect.Descriptor instead.
+func (*UpdateSiteSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_wishes_v1_request_wishes_request_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *UpdateSiteSettingsRequest) GetFullForm() bool {
+	if x != nil {
+		return x.FullForm
+	}
+	return false
+}
+
 var File_wishes_v1_request_wishes_request_proto protoreflect.FileDescriptor
 
 const file_wishes_v1_request_wishes_request_proto_rawDesc = "" +
@@ -2201,7 +2281,10 @@ const file_wishes_v1_request_wishes_request_proto_rawDesc = "" +
 	"\bmessages\x18\x02 \x03(\tB\x11\xfaB\x0e\x92\x01\v\x10\x06\"\ar\x05\x10\x01\x18\xf0\x01R\bmessages\x12\x1f\n" +
 	"\x04link\x18\x03 \x01(\tB\v\xfaB\br\x06\x18\xac\x02\xd0\x01\x01R\x04link\x127\n" +
 	"\tstarts_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\bstartsAt\x123\n" +
-	"\aends_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x06endsAtB6Z4github.com/arm-1234/protos/wishes/v1/request;requestb\x06proto3"
+	"\aends_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x06endsAt\"\x18\n" +
+	"\x16GetSiteSettingsRequest\"8\n" +
+	"\x19UpdateSiteSettingsRequest\x12\x1b\n" +
+	"\tfull_form\x18\x01 \x01(\bR\bfullFormB6Z4github.com/arm-1234/protos/wishes/v1/request;requestb\x06proto3"
 
 var (
 	file_wishes_v1_request_wishes_request_proto_rawDescOnce sync.Once
@@ -2215,7 +2298,7 @@ func file_wishes_v1_request_wishes_request_proto_rawDescGZIP() []byte {
 	return file_wishes_v1_request_wishes_request_proto_rawDescData
 }
 
-var file_wishes_v1_request_wishes_request_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
+var file_wishes_v1_request_wishes_request_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
 var file_wishes_v1_request_wishes_request_proto_goTypes = []any{
 	(*CreateWishRequest)(nil),                // 0: wishes.v1.request.CreateWishRequest
 	(*ListMyWishesRequest)(nil),              // 1: wishes.v1.request.ListMyWishesRequest
@@ -2255,28 +2338,30 @@ var file_wishes_v1_request_wishes_request_proto_goTypes = []any{
 	(*GetSiteBannerRequest)(nil),             // 35: wishes.v1.request.GetSiteBannerRequest
 	(*GetSiteBannerSettingsRequest)(nil),     // 36: wishes.v1.request.GetSiteBannerSettingsRequest
 	(*UpdateSiteBannerRequest)(nil),          // 37: wishes.v1.request.UpdateSiteBannerRequest
-	(*structpb.Struct)(nil),                  // 38: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),            // 39: google.protobuf.Timestamp
-	(enums.WishStatus)(0),                    // 40: wishes.v1.types.enums.WishStatus
-	(enums.WishSortBy)(0),                    // 41: wishes.v1.types.enums.WishSortBy
-	(enums.ResponseKind)(0),                  // 42: wishes.v1.types.enums.ResponseKind
-	(enums.CouponStatus)(0),                  // 43: wishes.v1.types.enums.CouponStatus
-	(*types.SoundtrackSong)(nil),             // 44: wishes.v1.types.SoundtrackSong
+	(*GetSiteSettingsRequest)(nil),           // 38: wishes.v1.request.GetSiteSettingsRequest
+	(*UpdateSiteSettingsRequest)(nil),        // 39: wishes.v1.request.UpdateSiteSettingsRequest
+	(*structpb.Struct)(nil),                  // 40: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),            // 41: google.protobuf.Timestamp
+	(enums.WishStatus)(0),                    // 42: wishes.v1.types.enums.WishStatus
+	(enums.WishSortBy)(0),                    // 43: wishes.v1.types.enums.WishSortBy
+	(enums.ResponseKind)(0),                  // 44: wishes.v1.types.enums.ResponseKind
+	(enums.CouponStatus)(0),                  // 45: wishes.v1.types.enums.CouponStatus
+	(*types.SoundtrackSong)(nil),             // 46: wishes.v1.types.SoundtrackSong
 }
 var file_wishes_v1_request_wishes_request_proto_depIdxs = []int32{
-	38, // 0: wishes.v1.request.CreateWishRequest.config:type_name -> google.protobuf.Struct
-	39, // 1: wishes.v1.request.CreateWishRequest.opens_at:type_name -> google.protobuf.Timestamp
-	40, // 2: wishes.v1.request.ListMyWishesRequest.statuses:type_name -> wishes.v1.types.enums.WishStatus
-	41, // 3: wishes.v1.request.ListMyWishesRequest.sort_by:type_name -> wishes.v1.types.enums.WishSortBy
-	38, // 4: wishes.v1.request.UpdateWishRequest.config:type_name -> google.protobuf.Struct
-	39, // 5: wishes.v1.request.UpdateWishRequest.opens_at:type_name -> google.protobuf.Timestamp
-	38, // 6: wishes.v1.request.SaveDraftRequest.config:type_name -> google.protobuf.Struct
-	39, // 7: wishes.v1.request.SaveDraftRequest.opens_at:type_name -> google.protobuf.Timestamp
-	42, // 8: wishes.v1.request.SubmitResponseRequest.kind:type_name -> wishes.v1.types.enums.ResponseKind
-	43, // 9: wishes.v1.request.SetCouponStatusRequest.status:type_name -> wishes.v1.types.enums.CouponStatus
-	44, // 10: wishes.v1.request.UpdateTemplateSoundtracksRequest.songs:type_name -> wishes.v1.types.SoundtrackSong
-	39, // 11: wishes.v1.request.UpdateSiteBannerRequest.starts_at:type_name -> google.protobuf.Timestamp
-	39, // 12: wishes.v1.request.UpdateSiteBannerRequest.ends_at:type_name -> google.protobuf.Timestamp
+	40, // 0: wishes.v1.request.CreateWishRequest.config:type_name -> google.protobuf.Struct
+	41, // 1: wishes.v1.request.CreateWishRequest.opens_at:type_name -> google.protobuf.Timestamp
+	42, // 2: wishes.v1.request.ListMyWishesRequest.statuses:type_name -> wishes.v1.types.enums.WishStatus
+	43, // 3: wishes.v1.request.ListMyWishesRequest.sort_by:type_name -> wishes.v1.types.enums.WishSortBy
+	40, // 4: wishes.v1.request.UpdateWishRequest.config:type_name -> google.protobuf.Struct
+	41, // 5: wishes.v1.request.UpdateWishRequest.opens_at:type_name -> google.protobuf.Timestamp
+	40, // 6: wishes.v1.request.SaveDraftRequest.config:type_name -> google.protobuf.Struct
+	41, // 7: wishes.v1.request.SaveDraftRequest.opens_at:type_name -> google.protobuf.Timestamp
+	44, // 8: wishes.v1.request.SubmitResponseRequest.kind:type_name -> wishes.v1.types.enums.ResponseKind
+	45, // 9: wishes.v1.request.SetCouponStatusRequest.status:type_name -> wishes.v1.types.enums.CouponStatus
+	46, // 10: wishes.v1.request.UpdateTemplateSoundtracksRequest.songs:type_name -> wishes.v1.types.SoundtrackSong
+	41, // 11: wishes.v1.request.UpdateSiteBannerRequest.starts_at:type_name -> google.protobuf.Timestamp
+	41, // 12: wishes.v1.request.UpdateSiteBannerRequest.ends_at:type_name -> google.protobuf.Timestamp
 	13, // [13:13] is the sub-list for method output_type
 	13, // [13:13] is the sub-list for method input_type
 	13, // [13:13] is the sub-list for extension type_name
@@ -2295,7 +2380,7 @@ func file_wishes_v1_request_wishes_request_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_wishes_v1_request_wishes_request_proto_rawDesc), len(file_wishes_v1_request_wishes_request_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   38,
+			NumMessages:   40,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

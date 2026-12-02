@@ -52,6 +52,8 @@ const (
 	Wishes_GetSiteBanner_FullMethodName             = "/wishes.v1.Wishes/GetSiteBanner"
 	Wishes_GetSiteBannerSettings_FullMethodName     = "/wishes.v1.Wishes/GetSiteBannerSettings"
 	Wishes_UpdateSiteBanner_FullMethodName          = "/wishes.v1.Wishes/UpdateSiteBanner"
+	Wishes_GetSiteSettings_FullMethodName           = "/wishes.v1.Wishes/GetSiteSettings"
+	Wishes_UpdateSiteSettings_FullMethodName        = "/wishes.v1.Wishes/UpdateSiteSettings"
 	Wishes_CreateCoupon_FullMethodName              = "/wishes.v1.Wishes/CreateCoupon"
 	Wishes_ListCoupons_FullMethodName               = "/wishes.v1.Wishes/ListCoupons"
 	Wishes_SetCouponStatus_FullMethodName           = "/wishes.v1.Wishes/SetCouponStatus"
@@ -96,6 +98,8 @@ type WishesClient interface {
 	GetSiteBanner(ctx context.Context, in *request.GetSiteBannerRequest, opts ...grpc.CallOption) (*response.GetSiteBannerResponse, error)
 	GetSiteBannerSettings(ctx context.Context, in *request.GetSiteBannerSettingsRequest, opts ...grpc.CallOption) (*response.GetSiteBannerSettingsResponse, error)
 	UpdateSiteBanner(ctx context.Context, in *request.UpdateSiteBannerRequest, opts ...grpc.CallOption) (*response.UpdateSiteBannerResponse, error)
+	GetSiteSettings(ctx context.Context, in *request.GetSiteSettingsRequest, opts ...grpc.CallOption) (*response.GetSiteSettingsResponse, error)
+	UpdateSiteSettings(ctx context.Context, in *request.UpdateSiteSettingsRequest, opts ...grpc.CallOption) (*response.UpdateSiteSettingsResponse, error)
 	CreateCoupon(ctx context.Context, in *request.CreateCouponRequest, opts ...grpc.CallOption) (*response.CreateCouponResponse, error)
 	ListCoupons(ctx context.Context, in *request.ListCouponsRequest, opts ...grpc.CallOption) (*response.ListCouponsResponse, error)
 	SetCouponStatus(ctx context.Context, in *request.SetCouponStatusRequest, opts ...grpc.CallOption) (*response.SetCouponStatusResponse, error)
@@ -423,6 +427,26 @@ func (c *wishesClient) UpdateSiteBanner(ctx context.Context, in *request.UpdateS
 	return out, nil
 }
 
+func (c *wishesClient) GetSiteSettings(ctx context.Context, in *request.GetSiteSettingsRequest, opts ...grpc.CallOption) (*response.GetSiteSettingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(response.GetSiteSettingsResponse)
+	err := c.cc.Invoke(ctx, Wishes_GetSiteSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wishesClient) UpdateSiteSettings(ctx context.Context, in *request.UpdateSiteSettingsRequest, opts ...grpc.CallOption) (*response.UpdateSiteSettingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(response.UpdateSiteSettingsResponse)
+	err := c.cc.Invoke(ctx, Wishes_UpdateSiteSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *wishesClient) CreateCoupon(ctx context.Context, in *request.CreateCouponRequest, opts ...grpc.CallOption) (*response.CreateCouponResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(response.CreateCouponResponse)
@@ -528,6 +552,8 @@ type WishesServer interface {
 	GetSiteBanner(context.Context, *request.GetSiteBannerRequest) (*response.GetSiteBannerResponse, error)
 	GetSiteBannerSettings(context.Context, *request.GetSiteBannerSettingsRequest) (*response.GetSiteBannerSettingsResponse, error)
 	UpdateSiteBanner(context.Context, *request.UpdateSiteBannerRequest) (*response.UpdateSiteBannerResponse, error)
+	GetSiteSettings(context.Context, *request.GetSiteSettingsRequest) (*response.GetSiteSettingsResponse, error)
+	UpdateSiteSettings(context.Context, *request.UpdateSiteSettingsRequest) (*response.UpdateSiteSettingsResponse, error)
 	CreateCoupon(context.Context, *request.CreateCouponRequest) (*response.CreateCouponResponse, error)
 	ListCoupons(context.Context, *request.ListCouponsRequest) (*response.ListCouponsResponse, error)
 	SetCouponStatus(context.Context, *request.SetCouponStatusRequest) (*response.SetCouponStatusResponse, error)
@@ -637,6 +663,12 @@ func (UnimplementedWishesServer) GetSiteBannerSettings(context.Context, *request
 }
 func (UnimplementedWishesServer) UpdateSiteBanner(context.Context, *request.UpdateSiteBannerRequest) (*response.UpdateSiteBannerResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateSiteBanner not implemented")
+}
+func (UnimplementedWishesServer) GetSiteSettings(context.Context, *request.GetSiteSettingsRequest) (*response.GetSiteSettingsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSiteSettings not implemented")
+}
+func (UnimplementedWishesServer) UpdateSiteSettings(context.Context, *request.UpdateSiteSettingsRequest) (*response.UpdateSiteSettingsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateSiteSettings not implemented")
 }
 func (UnimplementedWishesServer) CreateCoupon(context.Context, *request.CreateCouponRequest) (*response.CreateCouponResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateCoupon not implemented")
@@ -1238,6 +1270,42 @@ func _Wishes_UpdateSiteBanner_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Wishes_GetSiteSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(request.GetSiteSettingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WishesServer).GetSiteSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Wishes_GetSiteSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WishesServer).GetSiteSettings(ctx, req.(*request.GetSiteSettingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Wishes_UpdateSiteSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(request.UpdateSiteSettingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WishesServer).UpdateSiteSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Wishes_UpdateSiteSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WishesServer).UpdateSiteSettings(ctx, req.(*request.UpdateSiteSettingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Wishes_CreateCoupon_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(request.CreateCouponRequest)
 	if err := dec(in); err != nil {
@@ -1494,6 +1562,14 @@ var Wishes_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateSiteBanner",
 			Handler:    _Wishes_UpdateSiteBanner_Handler,
+		},
+		{
+			MethodName: "GetSiteSettings",
+			Handler:    _Wishes_GetSiteSettings_Handler,
+		},
+		{
+			MethodName: "UpdateSiteSettings",
+			Handler:    _Wishes_UpdateSiteSettings_Handler,
 		},
 		{
 			MethodName: "CreateCoupon",

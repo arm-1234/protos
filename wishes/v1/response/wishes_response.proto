@@ -192,3 +192,11 @@ message UpdateSiteBannerResponse {
   wishes.v1.types.SiteBanner banner = 1;
   bool live = 2;
 }
+
+message GetSiteSettingsResponse {
+  wishes.v1.types.SiteSettings settings = 1;
+}
+
+message UpdateSiteSettingsResponse {
+  wishes.v1.types.SiteSettings settings = 1;
+}

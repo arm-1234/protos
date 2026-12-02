@@ -1925,6 +1925,94 @@ func (x *UpdateSiteBannerResponse) GetLive() bool {
 	return false
 }
 
+type GetSiteSettingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *types.SiteSettings    `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSiteSettingsResponse) Reset() {
+	*x = GetSiteSettingsResponse{}
+	mi := &file_wishes_v1_response_wishes_response_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSiteSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSiteSettingsResponse) ProtoMessage() {}
+
+func (x *GetSiteSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_wishes_v1_response_wishes_response_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSiteSettingsResponse.ProtoReflect.Descriptor instead.
+func (*GetSiteSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_wishes_v1_response_wishes_response_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *GetSiteSettingsResponse) GetSettings() *types.SiteSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type UpdateSiteSettingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *types.SiteSettings    `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateSiteSettingsResponse) Reset() {
+	*x = UpdateSiteSettingsResponse{}
+	mi := &file_wishes_v1_response_wishes_response_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateSiteSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateSiteSettingsResponse) ProtoMessage() {}
+
+func (x *UpdateSiteSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_wishes_v1_response_wishes_response_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateSiteSettingsResponse.ProtoReflect.Descriptor instead.
+func (*UpdateSiteSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_wishes_v1_response_wishes_response_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *UpdateSiteSettingsResponse) GetSettings() *types.SiteSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
 var File_wishes_v1_response_wishes_response_proto protoreflect.FileDescriptor
 
 const file_wishes_v1_response_wishes_response_proto_rawDesc = "" +
@@ -2032,7 +2120,11 @@ const file_wishes_v1_response_wishes_response_proto_rawDesc = "" +
 	"\x04live\x18\x02 \x01(\bR\x04live\"c\n" +
 	"\x18UpdateSiteBannerResponse\x123\n" +
 	"\x06banner\x18\x01 \x01(\v2\x1b.wishes.v1.types.SiteBannerR\x06banner\x12\x12\n" +
-	"\x04live\x18\x02 \x01(\bR\x04liveB8Z6github.com/arm-1234/protos/wishes/v1/response;responseb\x06proto3"
+	"\x04live\x18\x02 \x01(\bR\x04live\"T\n" +
+	"\x17GetSiteSettingsResponse\x129\n" +
+	"\bsettings\x18\x01 \x01(\v2\x1d.wishes.v1.types.SiteSettingsR\bsettings\"W\n" +
+	"\x1aUpdateSiteSettingsResponse\x129\n" +
+	"\bsettings\x18\x01 \x01(\v2\x1d.wishes.v1.types.SiteSettingsR\bsettingsB8Z6github.com/arm-1234/protos/wishes/v1/response;responseb\x06proto3"
 
 var (
 	file_wishes_v1_response_wishes_response_proto_rawDescOnce sync.Once
@@ -2046,7 +2138,7 @@ func file_wishes_v1_response_wishes_response_proto_rawDescGZIP() []byte {
 	return file_wishes_v1_response_wishes_response_proto_rawDescData
 }
 
-var file_wishes_v1_response_wishes_response_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
+var file_wishes_v1_response_wishes_response_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
 var file_wishes_v1_response_wishes_response_proto_goTypes = []any{
 	(*PageInfo)(nil),                          // 0: wishes.v1.response.PageInfo
 	(*CreateWishResponse)(nil),                // 1: wishes.v1.response.CreateWishResponse
@@ -2087,68 +2179,73 @@ var file_wishes_v1_response_wishes_response_proto_goTypes = []any{
 	(*GetSiteBannerResponse)(nil),             // 36: wishes.v1.response.GetSiteBannerResponse
 	(*GetSiteBannerSettingsResponse)(nil),     // 37: wishes.v1.response.GetSiteBannerSettingsResponse
 	(*UpdateSiteBannerResponse)(nil),          // 38: wishes.v1.response.UpdateSiteBannerResponse
-	(*types.WishInfo)(nil),                    // 39: wishes.v1.types.WishInfo
-	(*structpb.Struct)(nil),                   // 40: google.protobuf.Struct
-	(enums.DeliveryStatus)(0),                 // 41: wishes.v1.types.enums.DeliveryStatus
-	(*timestamppb.Timestamp)(nil),             // 42: google.protobuf.Timestamp
-	(*types.WishResponseInfo)(nil),            // 43: wishes.v1.types.WishResponseInfo
-	(*types.TemplateInfo)(nil),                // 44: wishes.v1.types.TemplateInfo
-	(*types.PriceInfo)(nil),                   // 45: wishes.v1.types.PriceInfo
-	(*types.OrderInfo)(nil),                   // 46: wishes.v1.types.OrderInfo
-	(*types.PaymentCheckout)(nil),             // 47: wishes.v1.types.PaymentCheckout
-	(*types.CouponInfo)(nil),                  // 48: wishes.v1.types.CouponInfo
-	(*types.CouponQuote)(nil),                 // 49: wishes.v1.types.CouponQuote
-	(*types.TemplateSoundtracks)(nil),         // 50: wishes.v1.types.TemplateSoundtracks
-	(*types.TemplateShowcase)(nil),            // 51: wishes.v1.types.TemplateShowcase
-	(*types.SiteBanner)(nil),                  // 52: wishes.v1.types.SiteBanner
+	(*GetSiteSettingsResponse)(nil),           // 39: wishes.v1.response.GetSiteSettingsResponse
+	(*UpdateSiteSettingsResponse)(nil),        // 40: wishes.v1.response.UpdateSiteSettingsResponse
+	(*types.WishInfo)(nil),                    // 41: wishes.v1.types.WishInfo
+	(*structpb.Struct)(nil),                   // 42: google.protobuf.Struct
+	(enums.DeliveryStatus)(0),                 // 43: wishes.v1.types.enums.DeliveryStatus
+	(*timestamppb.Timestamp)(nil),             // 44: google.protobuf.Timestamp
+	(*types.WishResponseInfo)(nil),            // 45: wishes.v1.types.WishResponseInfo
+	(*types.TemplateInfo)(nil),                // 46: wishes.v1.types.TemplateInfo
+	(*types.PriceInfo)(nil),                   // 47: wishes.v1.types.PriceInfo
+	(*types.OrderInfo)(nil),                   // 48: wishes.v1.types.OrderInfo
+	(*types.PaymentCheckout)(nil),             // 49: wishes.v1.types.PaymentCheckout
+	(*types.CouponInfo)(nil),                  // 50: wishes.v1.types.CouponInfo
+	(*types.CouponQuote)(nil),                 // 51: wishes.v1.types.CouponQuote
+	(*types.TemplateSoundtracks)(nil),         // 52: wishes.v1.types.TemplateSoundtracks
+	(*types.TemplateShowcase)(nil),            // 53: wishes.v1.types.TemplateShowcase
+	(*types.SiteBanner)(nil),                  // 54: wishes.v1.types.SiteBanner
+	(*types.SiteSettings)(nil),                // 55: wishes.v1.types.SiteSettings
 }
 var file_wishes_v1_response_wishes_response_proto_depIdxs = []int32{
-	39, // 0: wishes.v1.response.CreateWishResponse.wish:type_name -> wishes.v1.types.WishInfo
-	39, // 1: wishes.v1.response.ListMyWishesResponse.wishes:type_name -> wishes.v1.types.WishInfo
+	41, // 0: wishes.v1.response.CreateWishResponse.wish:type_name -> wishes.v1.types.WishInfo
+	41, // 1: wishes.v1.response.ListMyWishesResponse.wishes:type_name -> wishes.v1.types.WishInfo
 	0,  // 2: wishes.v1.response.ListMyWishesResponse.page:type_name -> wishes.v1.response.PageInfo
-	39, // 3: wishes.v1.response.GetWishResponse.wish:type_name -> wishes.v1.types.WishInfo
-	40, // 4: wishes.v1.response.GetWishResponse.config:type_name -> google.protobuf.Struct
-	39, // 5: wishes.v1.response.UpdateWishResponse.wish:type_name -> wishes.v1.types.WishInfo
-	39, // 6: wishes.v1.response.ExtendWishResponse.wish:type_name -> wishes.v1.types.WishInfo
-	39, // 7: wishes.v1.response.RevokeWishResponse.wish:type_name -> wishes.v1.types.WishInfo
-	41, // 8: wishes.v1.response.SendWishResponse.delivery_status:type_name -> wishes.v1.types.enums.DeliveryStatus
-	42, // 9: wishes.v1.response.SendWishResponse.delivered_at:type_name -> google.protobuf.Timestamp
-	43, // 10: wishes.v1.response.ListWishResponsesResponse.responses:type_name -> wishes.v1.types.WishResponseInfo
+	41, // 3: wishes.v1.response.GetWishResponse.wish:type_name -> wishes.v1.types.WishInfo
+	42, // 4: wishes.v1.response.GetWishResponse.config:type_name -> google.protobuf.Struct
+	41, // 5: wishes.v1.response.UpdateWishResponse.wish:type_name -> wishes.v1.types.WishInfo
+	41, // 6: wishes.v1.response.ExtendWishResponse.wish:type_name -> wishes.v1.types.WishInfo
+	41, // 7: wishes.v1.response.RevokeWishResponse.wish:type_name -> wishes.v1.types.WishInfo
+	43, // 8: wishes.v1.response.SendWishResponse.delivery_status:type_name -> wishes.v1.types.enums.DeliveryStatus
+	44, // 9: wishes.v1.response.SendWishResponse.delivered_at:type_name -> google.protobuf.Timestamp
+	45, // 10: wishes.v1.response.ListWishResponsesResponse.responses:type_name -> wishes.v1.types.WishResponseInfo
 	0,  // 11: wishes.v1.response.ListWishResponsesResponse.page:type_name -> wishes.v1.response.PageInfo
-	44, // 12: wishes.v1.response.ListTemplatesResponse.templates:type_name -> wishes.v1.types.TemplateInfo
-	39, // 13: wishes.v1.response.SaveDraftResponse.wish:type_name -> wishes.v1.types.WishInfo
-	39, // 14: wishes.v1.response.PublishWishResponse.wish:type_name -> wishes.v1.types.WishInfo
-	39, // 15: wishes.v1.response.UploadWishPhotoResponse.wish:type_name -> wishes.v1.types.WishInfo
-	39, // 16: wishes.v1.response.DeleteWishPhotoResponse.wish:type_name -> wishes.v1.types.WishInfo
-	40, // 17: wishes.v1.response.GetTemplateSchemaResponse.schema:type_name -> google.protobuf.Struct
-	45, // 18: wishes.v1.response.GetPricingResponse.price:type_name -> wishes.v1.types.PriceInfo
-	45, // 19: wishes.v1.response.UpdatePricingResponse.price:type_name -> wishes.v1.types.PriceInfo
-	45, // 20: wishes.v1.response.ListPriceHistoryResponse.prices:type_name -> wishes.v1.types.PriceInfo
-	46, // 21: wishes.v1.response.CreateOrderResponse.order:type_name -> wishes.v1.types.OrderInfo
-	39, // 22: wishes.v1.response.CreateOrderResponse.wish:type_name -> wishes.v1.types.WishInfo
-	47, // 23: wishes.v1.response.CreateOrderResponse.checkout:type_name -> wishes.v1.types.PaymentCheckout
-	46, // 24: wishes.v1.response.GetOrderResponse.order:type_name -> wishes.v1.types.OrderInfo
-	39, // 25: wishes.v1.response.GetOrderResponse.wish:type_name -> wishes.v1.types.WishInfo
-	46, // 26: wishes.v1.response.VerifyOrderPaymentResponse.order:type_name -> wishes.v1.types.OrderInfo
-	39, // 27: wishes.v1.response.VerifyOrderPaymentResponse.wish:type_name -> wishes.v1.types.WishInfo
-	48, // 28: wishes.v1.response.CreateCouponResponse.coupon:type_name -> wishes.v1.types.CouponInfo
-	48, // 29: wishes.v1.response.ListCouponsResponse.coupons:type_name -> wishes.v1.types.CouponInfo
-	48, // 30: wishes.v1.response.SetCouponStatusResponse.coupon:type_name -> wishes.v1.types.CouponInfo
-	49, // 31: wishes.v1.response.CheckCouponResponse.quote:type_name -> wishes.v1.types.CouponQuote
-	50, // 32: wishes.v1.response.ListTemplateSoundtracksResponse.templates:type_name -> wishes.v1.types.TemplateSoundtracks
-	50, // 33: wishes.v1.response.UpdateTemplateSoundtracksResponse.soundtracks:type_name -> wishes.v1.types.TemplateSoundtracks
-	51, // 34: wishes.v1.response.ListTemplateShowcaseResponse.templates:type_name -> wishes.v1.types.TemplateShowcase
-	51, // 35: wishes.v1.response.ReorderTemplateShowcaseResponse.templates:type_name -> wishes.v1.types.TemplateShowcase
-	51, // 36: wishes.v1.response.UpdateTemplateShowcaseResponse.showcase:type_name -> wishes.v1.types.TemplateShowcase
-	39, // 37: wishes.v1.response.UpdateWishLifetimeResponse.wish:type_name -> wishes.v1.types.WishInfo
-	52, // 38: wishes.v1.response.GetSiteBannerResponse.banner:type_name -> wishes.v1.types.SiteBanner
-	52, // 39: wishes.v1.response.GetSiteBannerSettingsResponse.banner:type_name -> wishes.v1.types.SiteBanner
-	52, // 40: wishes.v1.response.UpdateSiteBannerResponse.banner:type_name -> wishes.v1.types.SiteBanner
-	41, // [41:41] is the sub-list for method output_type
-	41, // [41:41] is the sub-list for method input_type
-	41, // [41:41] is the sub-list for extension type_name
-	41, // [41:41] is the sub-list for extension extendee
-	0,  // [0:41] is the sub-list for field type_name
+	46, // 12: wishes.v1.response.ListTemplatesResponse.templates:type_name -> wishes.v1.types.TemplateInfo
+	41, // 13: wishes.v1.response.SaveDraftResponse.wish:type_name -> wishes.v1.types.WishInfo
+	41, // 14: wishes.v1.response.PublishWishResponse.wish:type_name -> wishes.v1.types.WishInfo
+	41, // 15: wishes.v1.response.UploadWishPhotoResponse.wish:type_name -> wishes.v1.types.WishInfo
+	41, // 16: wishes.v1.response.DeleteWishPhotoResponse.wish:type_name -> wishes.v1.types.WishInfo
+	42, // 17: wishes.v1.response.GetTemplateSchemaResponse.schema:type_name -> google.protobuf.Struct
+	47, // 18: wishes.v1.response.GetPricingResponse.price:type_name -> wishes.v1.types.PriceInfo
+	47, // 19: wishes.v1.response.UpdatePricingResponse.price:type_name -> wishes.v1.types.PriceInfo
+	47, // 20: wishes.v1.response.ListPriceHistoryResponse.prices:type_name -> wishes.v1.types.PriceInfo
+	48, // 21: wishes.v1.response.CreateOrderResponse.order:type_name -> wishes.v1.types.OrderInfo
+	41, // 22: wishes.v1.response.CreateOrderResponse.wish:type_name -> wishes.v1.types.WishInfo
+	49, // 23: wishes.v1.response.CreateOrderResponse.checkout:type_name -> wishes.v1.types.PaymentCheckout
+	48, // 24: wishes.v1.response.GetOrderResponse.order:type_name -> wishes.v1.types.OrderInfo
+	41, // 25: wishes.v1.response.GetOrderResponse.wish:type_name -> wishes.v1.types.WishInfo
+	48, // 26: wishes.v1.response.VerifyOrderPaymentResponse.order:type_name -> wishes.v1.types.OrderInfo
+	41, // 27: wishes.v1.response.VerifyOrderPaymentResponse.wish:type_name -> wishes.v1.types.WishInfo
+	50, // 28: wishes.v1.response.CreateCouponResponse.coupon:type_name -> wishes.v1.types.CouponInfo
+	50, // 29: wishes.v1.response.ListCouponsResponse.coupons:type_name -> wishes.v1.types.CouponInfo
+	50, // 30: wishes.v1.response.SetCouponStatusResponse.coupon:type_name -> wishes.v1.types.CouponInfo
+	51, // 31: wishes.v1.response.CheckCouponResponse.quote:type_name -> wishes.v1.types.CouponQuote
+	52, // 32: wishes.v1.response.ListTemplateSoundtracksResponse.templates:type_name -> wishes.v1.types.TemplateSoundtracks
+	52, // 33: wishes.v1.response.UpdateTemplateSoundtracksResponse.soundtracks:type_name -> wishes.v1.types.TemplateSoundtracks
+	53, // 34: wishes.v1.response.ListTemplateShowcaseResponse.templates:type_name -> wishes.v1.types.TemplateShowcase
+	53, // 35: wishes.v1.response.ReorderTemplateShowcaseResponse.templates:type_name -> wishes.v1.types.TemplateShowcase
+	53, // 36: wishes.v1.response.UpdateTemplateShowcaseResponse.showcase:type_name -> wishes.v1.types.TemplateShowcase
+	41, // 37: wishes.v1.response.UpdateWishLifetimeResponse.wish:type_name -> wishes.v1.types.WishInfo
+	54, // 38: wishes.v1.response.GetSiteBannerResponse.banner:type_name -> wishes.v1.types.SiteBanner
+	54, // 39: wishes.v1.response.GetSiteBannerSettingsResponse.banner:type_name -> wishes.v1.types.SiteBanner
+	54, // 40: wishes.v1.response.UpdateSiteBannerResponse.banner:type_name -> wishes.v1.types.SiteBanner
+	55, // 41: wishes.v1.response.GetSiteSettingsResponse.settings:type_name -> wishes.v1.types.SiteSettings
+	55, // 42: wishes.v1.response.UpdateSiteSettingsResponse.settings:type_name -> wishes.v1.types.SiteSettings
+	43, // [43:43] is the sub-list for method output_type
+	43, // [43:43] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() { file_wishes_v1_response_wishes_response_proto_init() }
@@ -2162,7 +2259,7 @@ func file_wishes_v1_response_wishes_response_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_wishes_v1_response_wishes_response_proto_rawDesc), len(file_wishes_v1_response_wishes_response_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   39,
+			NumMessages:   41,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

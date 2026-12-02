@@ -5352,3 +5352,209 @@ var _ interface {
 	Cause() error
 	ErrorName() string
 } = UpdateSiteBannerRequestValidationError{}
+
+// Validate checks the field values on GetSiteSettingsRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *GetSiteSettingsRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on GetSiteSettingsRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// GetSiteSettingsRequestMultiError, or nil if none found.
+func (m *GetSiteSettingsRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *GetSiteSettingsRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if len(errors) > 0 {
+		return GetSiteSettingsRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// GetSiteSettingsRequestMultiError is an error wrapping multiple validation
+// errors returned by GetSiteSettingsRequest.ValidateAll() if the designated
+// constraints aren't met.
+type GetSiteSettingsRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m GetSiteSettingsRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m GetSiteSettingsRequestMultiError) AllErrors() []error { return m }
+
+// GetSiteSettingsRequestValidationError is the validation error returned by
+// GetSiteSettingsRequest.Validate if the designated constraints aren't met.
+type GetSiteSettingsRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e GetSiteSettingsRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e GetSiteSettingsRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e GetSiteSettingsRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e GetSiteSettingsRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e GetSiteSettingsRequestValidationError) ErrorName() string {
+	return "GetSiteSettingsRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e GetSiteSettingsRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sGetSiteSettingsRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = GetSiteSettingsRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = GetSiteSettingsRequestValidationError{}
+
+// Validate checks the field values on UpdateSiteSettingsRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *UpdateSiteSettingsRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on UpdateSiteSettingsRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// UpdateSiteSettingsRequestMultiError, or nil if none found.
+func (m *UpdateSiteSettingsRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *UpdateSiteSettingsRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for FullForm
+
+	if len(errors) > 0 {
+		return UpdateSiteSettingsRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// UpdateSiteSettingsRequestMultiError is an error wrapping multiple validation
+// errors returned by UpdateSiteSettingsRequest.ValidateAll() if the
+// designated constraints aren't met.
+type UpdateSiteSettingsRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m UpdateSiteSettingsRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m UpdateSiteSettingsRequestMultiError) AllErrors() []error { return m }
+
+// UpdateSiteSettingsRequestValidationError is the validation error returned by
+// UpdateSiteSettingsRequest.Validate if the designated constraints aren't met.
+type UpdateSiteSettingsRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e UpdateSiteSettingsRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e UpdateSiteSettingsRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e UpdateSiteSettingsRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e UpdateSiteSettingsRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e UpdateSiteSettingsRequestValidationError) ErrorName() string {
+	return "UpdateSiteSettingsRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e UpdateSiteSettingsRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sUpdateSiteSettingsRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = UpdateSiteSettingsRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = UpdateSiteSettingsRequestValidationError{}

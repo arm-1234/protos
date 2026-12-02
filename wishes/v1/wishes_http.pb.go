@@ -32,6 +32,7 @@ const OperationWishesGetOrder = "/wishes.v1.Wishes/GetOrder"
 const OperationWishesGetPricing = "/wishes.v1.Wishes/GetPricing"
 const OperationWishesGetSiteBanner = "/wishes.v1.Wishes/GetSiteBanner"
 const OperationWishesGetSiteBannerSettings = "/wishes.v1.Wishes/GetSiteBannerSettings"
+const OperationWishesGetSiteSettings = "/wishes.v1.Wishes/GetSiteSettings"
 const OperationWishesGetTemplateSchema = "/wishes.v1.Wishes/GetTemplateSchema"
 const OperationWishesGetWish = "/wishes.v1.Wishes/GetWish"
 const OperationWishesGetWishStats = "/wishes.v1.Wishes/GetWishStats"
@@ -53,6 +54,7 @@ const OperationWishesSetCouponStatus = "/wishes.v1.Wishes/SetCouponStatus"
 const OperationWishesSubmitResponse = "/wishes.v1.Wishes/SubmitResponse"
 const OperationWishesUpdatePricing = "/wishes.v1.Wishes/UpdatePricing"
 const OperationWishesUpdateSiteBanner = "/wishes.v1.Wishes/UpdateSiteBanner"
+const OperationWishesUpdateSiteSettings = "/wishes.v1.Wishes/UpdateSiteSettings"
 const OperationWishesUpdateTemplateShowcase = "/wishes.v1.Wishes/UpdateTemplateShowcase"
 const OperationWishesUpdateTemplateSoundtracks = "/wishes.v1.Wishes/UpdateTemplateSoundtracks"
 const OperationWishesUpdateWish = "/wishes.v1.Wishes/UpdateWish"
@@ -72,6 +74,7 @@ type WishesHTTPServer interface {
 	GetPricing(context.Context, *request.GetPricingRequest) (*response.GetPricingResponse, error)
 	GetSiteBanner(context.Context, *request.GetSiteBannerRequest) (*response.GetSiteBannerResponse, error)
 	GetSiteBannerSettings(context.Context, *request.GetSiteBannerSettingsRequest) (*response.GetSiteBannerSettingsResponse, error)
+	GetSiteSettings(context.Context, *request.GetSiteSettingsRequest) (*response.GetSiteSettingsResponse, error)
 	GetTemplateSchema(context.Context, *request.GetTemplateSchemaRequest) (*response.GetTemplateSchemaResponse, error)
 	GetWish(context.Context, *request.GetWishRequest) (*response.GetWishResponse, error)
 	GetWishStats(context.Context, *request.GetWishStatsRequest) (*response.GetWishStatsResponse, error)
@@ -93,6 +96,7 @@ type WishesHTTPServer interface {
 	SubmitResponse(context.Context, *request.SubmitResponseRequest) (*response.SubmitResponseResponse, error)
 	UpdatePricing(context.Context, *request.UpdatePricingRequest) (*response.UpdatePricingResponse, error)
 	UpdateSiteBanner(context.Context, *request.UpdateSiteBannerRequest) (*response.UpdateSiteBannerResponse, error)
+	UpdateSiteSettings(context.Context, *request.UpdateSiteSettingsRequest) (*response.UpdateSiteSettingsResponse, error)
 	UpdateTemplateShowcase(context.Context, *request.UpdateTemplateShowcaseRequest) (*response.UpdateTemplateShowcaseResponse, error)
 	UpdateTemplateSoundtracks(context.Context, *request.UpdateTemplateSoundtracksRequest) (*response.UpdateTemplateSoundtracksResponse, error)
 	UpdateWish(context.Context, *request.UpdateWishRequest) (*response.UpdateWishResponse, error)
@@ -134,6 +138,8 @@ func RegisterWishesHTTPServer(s *http.Server, srv WishesHTTPServer) {
 	r.GET("/v1/banner", _Wishes_GetSiteBanner0_HTTP_Handler(srv))
 	r.GET("/v1/admin/banner", _Wishes_GetSiteBannerSettings0_HTTP_Handler(srv))
 	r.PUT("/v1/admin/banner", _Wishes_UpdateSiteBanner0_HTTP_Handler(srv))
+	r.GET("/v1/admin/settings", _Wishes_GetSiteSettings0_HTTP_Handler(srv))
+	r.PUT("/v1/admin/settings", _Wishes_UpdateSiteSettings0_HTTP_Handler(srv))
 	r.POST("/v1/coupons", _Wishes_CreateCoupon0_HTTP_Handler(srv))
 	r.GET("/v1/coupons", _Wishes_ListCoupons0_HTTP_Handler(srv))
 	r.POST("/v1/coupons/{code}:status", _Wishes_SetCouponStatus0_HTTP_Handler(srv))
@@ -831,6 +837,47 @@ func _Wishes_UpdateSiteBanner0_HTTP_Handler(srv WishesHTTPServer) func(ctx http.
 	}
 }
 
+func _Wishes_GetSiteSettings0_HTTP_Handler(srv WishesHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in request.GetSiteSettingsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWishesGetSiteSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetSiteSettings(ctx, req.(*request.GetSiteSettingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*response.GetSiteSettingsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _Wishes_UpdateSiteSettings0_HTTP_Handler(srv WishesHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in request.UpdateSiteSettingsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWishesUpdateSiteSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateSiteSettings(ctx, req.(*request.UpdateSiteSettingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*response.UpdateSiteSettingsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _Wishes_CreateCoupon0_HTTP_Handler(srv WishesHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in request.CreateCouponRequest
@@ -1006,6 +1053,7 @@ type WishesHTTPClient interface {
 	GetPricing(ctx context.Context, req *request.GetPricingRequest, opts ...http.CallOption) (rsp *response.GetPricingResponse, err error)
 	GetSiteBanner(ctx context.Context, req *request.GetSiteBannerRequest, opts ...http.CallOption) (rsp *response.GetSiteBannerResponse, err error)
 	GetSiteBannerSettings(ctx context.Context, req *request.GetSiteBannerSettingsRequest, opts ...http.CallOption) (rsp *response.GetSiteBannerSettingsResponse, err error)
+	GetSiteSettings(ctx context.Context, req *request.GetSiteSettingsRequest, opts ...http.CallOption) (rsp *response.GetSiteSettingsResponse, err error)
 	GetTemplateSchema(ctx context.Context, req *request.GetTemplateSchemaRequest, opts ...http.CallOption) (rsp *response.GetTemplateSchemaResponse, err error)
 	GetWish(ctx context.Context, req *request.GetWishRequest, opts ...http.CallOption) (rsp *response.GetWishResponse, err error)
 	GetWishStats(ctx context.Context, req *request.GetWishStatsRequest, opts ...http.CallOption) (rsp *response.GetWishStatsResponse, err error)
@@ -1027,6 +1075,7 @@ type WishesHTTPClient interface {
 	SubmitResponse(ctx context.Context, req *request.SubmitResponseRequest, opts ...http.CallOption) (rsp *response.SubmitResponseResponse, err error)
 	UpdatePricing(ctx context.Context, req *request.UpdatePricingRequest, opts ...http.CallOption) (rsp *response.UpdatePricingResponse, err error)
 	UpdateSiteBanner(ctx context.Context, req *request.UpdateSiteBannerRequest, opts ...http.CallOption) (rsp *response.UpdateSiteBannerResponse, err error)
+	UpdateSiteSettings(ctx context.Context, req *request.UpdateSiteSettingsRequest, opts ...http.CallOption) (rsp *response.UpdateSiteSettingsResponse, err error)
 	UpdateTemplateShowcase(ctx context.Context, req *request.UpdateTemplateShowcaseRequest, opts ...http.CallOption) (rsp *response.UpdateTemplateShowcaseResponse, err error)
 	UpdateTemplateSoundtracks(ctx context.Context, req *request.UpdateTemplateSoundtracksRequest, opts ...http.CallOption) (rsp *response.UpdateTemplateSoundtracksResponse, err error)
 	UpdateWish(ctx context.Context, req *request.UpdateWishRequest, opts ...http.CallOption) (rsp *response.UpdateWishResponse, err error)
@@ -1178,6 +1227,19 @@ func (c *WishesHTTPClientImpl) GetSiteBannerSettings(ctx context.Context, in *re
 	pattern := "/v1/admin/banner"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationWishesGetSiteBannerSettings))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *WishesHTTPClientImpl) GetSiteSettings(ctx context.Context, in *request.GetSiteSettingsRequest, opts ...http.CallOption) (*response.GetSiteSettingsResponse, error) {
+	var out response.GetSiteSettingsResponse
+	pattern := "/v1/admin/settings"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationWishesGetSiteSettings))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
@@ -1451,6 +1513,19 @@ func (c *WishesHTTPClientImpl) UpdateSiteBanner(ctx context.Context, in *request
 	pattern := "/v1/admin/banner"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationWishesUpdateSiteBanner))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "PUT", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *WishesHTTPClientImpl) UpdateSiteSettings(ctx context.Context, in *request.UpdateSiteSettingsRequest, opts ...http.CallOption) (*response.UpdateSiteSettingsResponse, error) {
+	var out response.UpdateSiteSettingsResponse
+	pattern := "/v1/admin/settings"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWishesUpdateSiteSettings))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "PUT", path, in, &out, opts...)
 	if err != nil {
